@@ -29,6 +29,8 @@ services:
       - OLLAMA_HOST=http://ollama:11434
     volumes:
       - /tmp/.X11-unix:/tmp/.X11-unix:rw
+        - ./src:/ws/src
+
     stdin_open: true
     tty: true
 
