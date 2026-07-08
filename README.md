@@ -268,19 +268,18 @@ You're now inside the box; ROS 2 and the project are loaded. Type `exit` to leav
 
 ### Add a new ROS package to the box
 1. Put your package under `src/` on your computer: `src/my_new_package/`
-2. Rebuild so it's copied in and compiled: `docker compose up -d --build`
-
-   **Faster, while developing:** mount your `src/` into the box by adding this
-   under the `ros` service in `docker-compose.yml`:
-   ```yaml
-       volumes:
-         - ./src:/ws/src
-   ```
-   then rebuild only the workspace inside the box:
-   ```bash
-   docker compose exec ros bash
-   cd /ws && colcon build --symlink-install && source install/setup.bash
-   ```
+2. With the default Docker setup, your local `src/` is bind-mounted into the
+  container at `/ws/src`, so code edits appear immediately in the running box.
+  For changes that affect installed entry points or launch/data files, rebuild
+  the workspace once inside the container:
+  ```bash
+  docker compose exec ros bash
+  cd /ws && colcon build --symlink-install && source install/setup.bash
+  ```
+3. If you add or remove packages, or change dependencies, rebuild the image
+  once so the container picks up the new package set:
+  ```bash
+  docker compose up -d --build
 
 ---
 
